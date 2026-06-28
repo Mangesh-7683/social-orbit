@@ -1,0 +1,1728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Orbit | Build, Grow & Dominate Your Digital Presence</title>
+    <meta name="description" content="Social Orbit is a high-end digital growth agency helping brands, creators, and businesses scale with premium content creation, marketing automation, personal branding, and elite web design.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. CASCADING STYLE SHEETS (CSS) - VARIABLES & RESETS
+           ========================================================================== */
+        :root {
+            --primary: #6C63FF;
+            --secondary: #8B5CF6;
+            --accent: #00E5FF;
+            --bg: #0B0F19;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* Utilities */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #FFF 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Custom Custom Cursor */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .custom-cursor-dot {
+            width: 4px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Glassmorphism Global Class */
+        .glass {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+        }
+
+        /* Glow Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 30px var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid var(--border-glass);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 1000;
+            background: transparent;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        /* Scroll Animation States */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: floating 8s infinite alternate ease-in-out;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(30px) scale(1.1); }
+        }
+
+        /* ==========================================================================
+           2. PRELOADER & NAVBAR
+           ========================================================================== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .loader-orbit {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 900;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+        header.sticky {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+        }
+        .logo img {
+            height: 40px;
+            object-fit: contain;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        /* ==========================================================================
+           3. HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 120px;
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            letter-spacing: -2px;
+        }
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-10px) translateX(-50%); }
+            60% { transform: translateY(-5px) translateX(-50%); }
+        }
+
+        /* ==========================================================================
+           4. ABOUT & FOUNDER SECTION
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .founder-card {
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .founder-img-wrapper {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 25px auto;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+        .founder-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .founder-card h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .founder-title {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .founder-quote {
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================================================
+           5. SERVICES SECTION
+           ========================================================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            padding: 35px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08);
+        }
+        .service-icon {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        /* ==========================================================================
+           6. WHY CHOOSE US & PROCESS
+           ========================================================================== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+        .why-card {
+            padding: 30px;
+            text-align: center;
+        }
+        .why-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .why-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .why-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Timeline Process */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-glass);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background: transparent;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--bg);
+            border: 3px solid var(--accent);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -8px; }
+        .timeline-content {
+            padding: 25px;
+            position: relative;
+        }
+        .timeline-number {
+            font-weight: 800;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* ==========================================================================
+           7. PORTFOLIO (PROJECTS) & STATS
+           ========================================================================== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            group: hover;
+        }
+        .project-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.08);
+        }
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 15, 25, 0.95), rgba(11, 15, 25, 0.4));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-overlay h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        .project-overlay p {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-card {
+            padding: 35px;
+        }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #FFF, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           8. TESTIMONIALS (CAROUSEL) & FAQ
+           ========================================================================== */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        .carousel-track {
+            display: flex;
+            gap: 30px;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .testimonial-card {
+            min-width: calc(50% - 15px);
+            padding: 35px;
+            box-sizing: border-box;
+        }
+        .client-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .client-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .client-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .client-info p {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+        .stars {
+            color: #FFC107;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+        .review-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-glass);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .dot.active {
+            background: var(--accent);
+            width: 25px;
+        }
+
+        /* FAQ Accordion */
+        .faq-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .faq-item {
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-header {
+            padding: 22px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(255,255,255,0.01);
+            font-weight: 600;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+            padding: 0 30px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .faq-item.open .faq-body {
+            max-height: 1000px;
+            padding-bottom: 22px;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        /* ==========================================================================
+           9. CONTACT & FOOTER
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin: 35px 0;
+        }
+        .contact-method-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+        }
+        .contact-method-card:hover {
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.05);
+        }
+        .contact-method-card i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+        .contact-socials {
+            display: flex;
+            gap: 15px;
+        }
+        .social-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-glass);
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-circle:hover {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        /* Form configuration */
+        .contact-form {
+            padding: 40px;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            color: white;
+            font-family: var(--font);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.05);
+        }
+        .form-label {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -10px;
+            left: 12px;
+            font-size: 0.8rem;
+            background: var(--bg);
+            padding: 0 6px;
+            color: var(--accent);
+        }
+        .error-msg {
+            color: #FF3366;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Footer execution */
+        footer {
+            border-top: 1px solid var(--border-glass);
+            padding: 60px 0 30px 0;
+            background: #060911;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        .footer-links h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 800;
+        }
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* ==========================================================================
+           10. RESPONSIVE ARCHITECTURE
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .testimonial-card { min-width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 75%;
+                height: 100vh;
+                background: rgba(11, 15, 25, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+            }
+            .nav-links.open { right: 0; }
+            .hamburger { display: flex; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .timeline::after { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 40px; padding-right: 0; }
+            .timeline-item.right { left: 0; }
+            .timeline-item::after { left: 12px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-orbit"></div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <div class="custom-cursor" id="customCursor"></div>
+    <div class="custom-cursor-dot" id="customCursorDot"></div>
+
+    <header id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Social Orbit Logo" onerror="this.src='https://placehold.co/100x40/0b0f19/fff?text=Social+Orbit'">
+                Social Orbit
+            </a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="nav-item active">Home</a></li>
+                    <li><a href="#about" class="nav-item">About Us</a></li>
+                    <li><a href="#services" class="nav-item">Services</a></li>
+                    <li><a href="#process" class="nav-item">Process</a></li>
+                    <li><a href="#projects" class="nav-item">Projects</a></li>
+                    <li><a href="#contact" class="nav-item">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="blob" style="width: 500px; height: 500px; background: var(--primary); top: -10%, left: -10%;"></div>
+        <div class="blob" style="width: 400px; height: 400px; background: var(--accent); bottom: 10%, right: -10%;"></div>
+        <div class="container hero-content">
+            <h1 class="reveal">Helping Brands Build, Grow & <br><span>Dominate</span> Their Digital Presence.</h1>
+            <p class="reveal">We design high-converting, high-aesthetic growth systems for startups, creators, and elite scaling enterprises.</p>
+            <div class="hero-btns reveal">
+                <a href="#contact" class="btn btn-primary">Elevate Your Brand</a>
+                <a href="#services" class="btn btn-secondary">Explore Capabilities</a>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>We Are Social Orbit.</h3>
+                    <p>Social Orbit is a full-stack Digital Growth Agency structured to transform digital footprints into modern growth assets. We operate globally, creating end-to-end strategy pipelines for startups, creators, and mature brands seeking exceptional operational efficiency.</p>
+                    <p>Through branding architectures, high-impact short-form/long-form content orchestration, customized automation development, and precision paid-media strategies, we remove guesswork from digital scaling metrics.</p>
+                    <a href="#services" class="btn btn-secondary">Our Frameworks</a>
+                </div>
+                <div class="founder-card glass reveal">
+                    <div class="founder-img-wrapper">
+                        <img src="founder.jpg" alt="Founder Picture" onerror="this.src='https://placehold.co/300x300/6c63ff/fff?text=Founder'">
+                    </div>
+                    <h4>Founder & CEO</h4>
+                    <div class="founder-title">Social Orbit Architecture</div>
+                    <p class="founder-quote">"Modern digital scale requires moving past surface-level visibility. True equity lies in designing high-retention infrastructure that converts attention into strategic commercial growth."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Engineered Ecosystems</h2>
+                <p>Comprehensive service configurations mapped explicitly for compounding high-impact digital equity.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-users service-icon"></i>
+                    <h3>Social Media Management</h3>
+                    <p>End-to-end channel governance, content calendars, and positioning optimization models.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-brands fa-instagram service-icon"></i>
+                    <h3>Instagram Management</h3>
+                    <p>Hyper-targeted community building and grid architecture built to optimize profile funnels.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-brands fa-linkedin service-icon"></i>
+                    <h3>LinkedIn Management</h3>
+                    <p>Corporate authority positioning and authority-driven content pipelines designed for decision makers.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-brands fa-x-twitter service-icon"></i>
+                    <h3>X (Twitter) Management</h3>
+                    <p>Algorithmic content velocity frameworks engineered to generate narrative dominance.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
+                    <h3>Content Creation</h3>
+                    <p>High-fidelity structural concepts across standard multi-format digital networks.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-comments service-icon"></i>
+                    <h3>Community Management</h3>
+                    <p>Nurturing active networks to move metrics from passive viewers to brand advocates.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-id-card service-icon"></i>
+                    <h3>Personal Branding</h3>
+                    <p>Positioning key executives and founders as trusted authority anchors within their space.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-clapperboard service-icon"></i>
+                    <h3>Reels Editing</h3>
+                    <p>Retention-driven editing frameworks using professional auditory-visual hooks.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-magnifying-glass-chart service-icon"></i>
+                    <h3>SEO</h3>
+                    <p>Data-centric contextual indexing strategies for capture of high-intent structural traffic.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-brands fa-google service-icon"></i>
+                    <h3>Google Ads</h3>
+                    <p>High-efficiency pay-per-click conversion mapping positioned directly on query intent.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-brands fa-meta service-icon"></i>
+                    <h3>Meta Ads</h3>
+                    <p>Complex lookalike structures and multi-tiered behavioral targeting funnels.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-envelope-open-text service-icon"></i>
+                    <h3>Email Marketing</h3>
+                    <p>Automated lifecycle flow configurations maximizing LTV through behavioral segmentation.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-code service-icon"></i>
+                    <h3>Website Development</h3>
+                    <p>Next-generation, fast-loading digital products designed for immediate functional scale.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-bolt service-icon"></i>
+                    <h3>Landing Pages</h3>
+                    <p>Ultra-optimized structural systems tracking conversions via modern interface metrics.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-gears service-icon"></i>
+                    <h3>Marketing Automation</h3>
+                    <p>Eliminating operational drag via clean CRM and database workflow integrations.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-filter service-icon"></i>
+                    <h3>Lead Generation</h3>
+                    <p>Multi-channel capture funnels qualifying high-value corporate connections.</p>
+                </div>
+                <div class="service-card glass reveal">
+                    <i class="fa-solid fa-chart-pie service-icon"></i>
+                    <h3>Analytics & Conversion</h3>
+                    <p>Granular data visibility tracking attribution maps to isolate true marketing ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Strategic Differentiation</h2>
+                <p>Why modern market players scale their operations with Social Orbit structures.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <h4>Result Driven</h4>
+                    <p>Every structural deployment maps directly onto business KPIs and revenue targets.</p>
+                </div>
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-brain"></i>
+                    <h4>Modern Strategies</h4>
+                    <p>We build loops that leverage present-day cultural shifts and algorithmic patterns.</p>
+                </div>
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <h4>Creative Content</h4>
+                    <p>Premium aesthetics paired with high contextual analysis to capture brand equity.</p>
+                </div>
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <h4>Business Growth</h4>
+                    <p>Sustainable system optimizations scaling client capabilities cleanly over time.</p>
+                </div>
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-eye"></i>
+                    <h4>Transparent Communication</h4>
+                    <p>Real-time collaborative analytics reporting giving you completely transparent metric views.</p>
+                </div>
+                <div class="why-card glass reveal">
+                    <i class="fa-solid fa-database"></i>
+                    <h4>Data Driven Decisions</h4>
+                    <p>No assumptions. Strategic refinements executed purely through statistical evaluation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Operational Framework</h2>
+                <p>A systematic methodology built to minimize operational errors and guarantee scale metrics.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">01</div>
+                        <h3>Discovery</h3>
+                        <p>Granular analysis of present brand frameworks, industry whitespace, and competitor velocity profiles.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">02</div>
+                        <h3>Strategy</h3>
+                        <p>Architecting specific multi-channel action roadmaps with custom asset mapping models.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">03</div>
+                        <h3>Content Creation</h3>
+                        <p>Executing production with precision asset formatting optimized across distribution targets.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">04</div>
+                        <h3>Execution</h3>
+                        <p>Live platform deployments, campaign activations, and systematic database flow tracking.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">05</div>
+                        <h3>Growth</h3>
+                        <p>Scaling targeted traffic injections and managing retention loops to maximize acquisition metrics.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content glass">
+                        <div class="timeline-number">06</div>
+                        <h3>Reporting</h3>
+                        <p>Presenting comprehensive dashboard reviews to establish immediate data optimization pivots.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>The Proof Portfolio</h2>
+                <p>A selection of structural systems deployed for our scaling partners.</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project1.jpg" alt="Project 1" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Enterprise+Scale'">
+                    <div class="project-overlay">
+                        <h3>Enterprise Scale</h3>
+                        <p>Automated Digital Interface</p>
+                    </div>
+                </div>
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project2.jpg" alt="Project 2" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Brand+Identity'">
+                    <div class="project-overlay">
+                        <h3>Brand Identity</h3>
+                        <p>Omni-Channel Management</p>
+                    </div>
+                </div>
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project3.jpg" alt="Project 3" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Velocity+Campaign'">
+                    <div class="project-overlay">
+                        <h3>Velocity Campaign</h3>
+                        <h3>Performance Paid Media</h3>
+                    </div>
+                </div>
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project4.jpg" alt="Project 4" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Creator+Network'">
+                    <div class="project-overlay">
+                        <h3>Creator Network</h3>
+                        <p>Personal Brand Positioning</p>
+                    </div>
+                </div>
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project5.jpg" alt="Project 5" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Conversion+Funnel'">
+                    <div class="project-overlay">
+                        <h3>Conversion Funnel</h3>
+                        <p>UX/UI Architecture</p>
+                    </div>
+                </div>
+                <div class="project-card glass reveal">
+                    <img class="project-img" src="project6.jpg" alt="Project 6" onerror="this.src='https://placehold.co/600x400/1e293b/fff?text=Strategic+Growth'">
+                    <div class="project-overlay">
+                        <h3>Strategic Growth</h3>
+                        <p>Automated Lead Processing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" style="background: rgba(255,255,255,0.01);">
+        <div class="container stats-grid">
+            <div class="stat-card glass reveal">
+                <div class="stat-number" data-target="50">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-card glass reveal">
+                <div class="stat-number" data-target="20">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-card glass reveal">
+                <div class="stat-number" data-target="100">0</div>
+                <div class="stat-label">Content Pieces Generated</div>
+            </div>
+            <div class="stat-card glass reveal">
+                <div class="stat-number" data-target="95">0</div>
+                <div class="stat-label">Satisfaction Percentage</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Verified Performance</h2>
+                <p>What our commercial scale partners express regarding Social Orbit implementations.</p>
+            </div>
+            <div class="carousel-container reveal">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/3b82f6/fff?text=C1" alt="Client 1">
+                            <div class="client-info">
+                                <h4>Marcus Vance</h4>
+                                <p>SaaS Infrastructure Corp</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"Social Orbit systematically overhauled our organic lead acquisition matrix. Our LinkedIn metrics scaled by 140% in under 90 days."</p>
+                    </div>
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/10b981/fff?text=C2" alt="Client 2">
+                            <div class="client-info">
+                                <h4>Seraphina Croft</h4>
+                                <p>Aura Ventures LLC</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"Their framework for building personal authority transformed our executive outreach. Our inbound funnel velocity is exceptional."</p>
+                    </div>
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/ef4444/fff?text=C3" alt="Client 3">
+                            <div class="client-info">
+                                <h4>Devon Sterling</h4>
+                                <p>Nexus Capital Partners</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"The automation architecture they integrated wiped out significant overhead bottlenecks. Production output increased significantly."</p>
+                    </div>
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/f59e0b/fff?text=C4" alt="Client 4">
+                            <div class="client-info">
+                                <h4>Elena Rostov</h4>
+                                <p>Veridian Global Brand</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"Paid acquisition returns can be chaotic, but Social Orbit's specific attribution models brought absolute transparency and consistency."</p>
+                    </div>
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/8b5cf6/fff?text=C5" alt="Client 5">
+                            <div class="client-info">
+                                <h4>Kian Reynolds</h4>
+                                <p>Apex Digital Products</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"High creative execution velocity coupled with analytical discipline. They operate precisely like an elite multi-million growth unit."</p>
+                    </div>
+                    <div class="testimonial-card glass">
+                        <div class="client-profile">
+                            <img class="client-img" src="https://placehold.co/100x100/ec4899/fff?text=C6" alt="Client 6">
+                            <div class="client-info">
+                                <h4>Tariq Al-Mansoor</h4>
+                                <p>E-Com Strategy Group</p>
+                            </div>
+                        </div>
+                        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="review-text">"Our conversion paths were complex. They re-architected our landing systems to drive immediate performance returns across organic channels."</p>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Knowledge Base</h2>
+                <p>Addressing the fundamental operational parameters of our growth partnerships.</p>
+            </div>
+            <div class="faq-wrapper">
+                <div class="faq-item reveal">
+                    <div class="faq-header">What core business models benefit most from your setup? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
+                    <div class="faq-body">We integrate with high-growth venture-backed startups, corporate executives requiring personal positioning, scale content creators, and enterprise channels aiming to deploy hyper-efficient digital infrastructure.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-header">How do you structure tracking metrics and KPIs? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
+                    <div class="faq-body">We establish custom looker dashboards measuring real commercial conversions, cost per acquisition (CPA), and pipeline valuation improvements over vanity views or basic follower metrics.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-header">What is the onboarding timeline for operational setup? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
+                    <div class="faq-body">Onboarding requires exactly 7 to 14 days, comprising research synthesis, design parameters approval, and initial database integration pipelines.</div>
+                </div>
+                <div class="faq-item reveal">
+                    <div class="faq-header">Do you manage ad placement spend or purely infrastructure configuration? <i class="fa-solid fa-chevron-down faq-icon"></i></div>
+                    <div class="faq-body">We manage complete creative positioning, programmatic scaling, and technical attribution architectures across major enterprise advertising interfaces.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div>
+                        <h2>Initiate Orbit.</h2>
+                        <p class="contact-p">Connect directly with our engineering growth team to assess your digital scaling vectors.</p>
+                        <div class="contact-methods">
+                            <a href="mailto:socialorbit.in@gmail.com" class="contact-method-card glass">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Email Matrix</div>
+                                    <div>socialorbit.in@gmail.com</div>
+                                </div>
+                            </a>
+                            <a href="tel:7219216934" class="contact-method-card glass">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <div style="font-size: 0.8rem; color: var(--text-muted);">Direct Operations</div>
+                                    <div>+91 7219216934</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="https://www.linkedin.com/in/social-orbit-2352bb419" target="_blank" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/socialorbit.inn?igsh=MzFvbnFvODg5enhx" target="_blank" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form glass reveal" id="orbitForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="formName" class="form-input" placeholder=" " required>
+                        <label class="form-label">Full Name</label>
+                        <div class="error-msg" id="nameError">Name parameter is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="formEmail" class="form-input" placeholder=" " required>
+                        <label class="form-label">Corporate Email Address</label>
+                        <div class="error-msg" id="emailError">Please input a valid email configuration.</div>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="formPhone" class="form-input" placeholder=" " required>
+                        <label class="form-label">Contact Number</label>
+                        <div class="error-msg" id="phoneError">Valid telephone string is required.</div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="formMessage" class="form-input" rows="5" placeholder=" " required></textarea>
+                        <label class="form-label">Scale Directives & Growth Targets</label>
+                        <div class="error-msg" id="messageError">Please supply detail metrics regarding requirements.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Transmit Parameters</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="logo.png" alt="Social Orbit Logo" onerror="this.src='https://placehold.co/100x40/0b0f19/fff?text=Social+Orbit'">
+                    Social Orbit
+                </a>
+                <p>Architecting tactical conversion frameworks that map high attention metrics directly into robust revenue generation loops.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Ecosystem Access</h4>
+                <ul>
+                    <li><a href="#about">About Architecture</a></li>
+                    <li><a href="#services">Capabilities</a></li>
+                    <li><a href="#process">Framework</a></li>
+                    <li><a href="#projects">Proven Portfolio</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>System Channels</h4>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/social-orbit-2352bb419" target="_blank">LinkedIn Profile</a></li>
+                    <li><a href="https://www.instagram.com/socialorbit.inn?igsh=MzFvbnFvODg5enhx" target="_blank">Instagram Hub</a></li>
+                    <li><a href="mailto:socialorbit.in@gmail.com">System Support Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <div>&copy; 2026 Social Orbit. All Rights Reserved.</div>
+            <div>Designed with ❤️ by Social Orbit.</div>
+        </div>
+    </footer>
+
+    <a href="#" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Preloader Framework Dismissal ---
+            const preloader = document.getElementById('preloader');
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.style.display = 'none', 500);
+                }, 400);
+            });
+
+            // --- Adaptive Custom Cursor Implementation ---
+            const cursor = document.getElementById('customCursor');
+            const dot = document.getElementById('customCursorDot');
+            
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = `${e.clientX}px`;
+                cursor.style.top = `${e.clientY}px`;
+                dot.style.left = `${e.clientX}px`;
+                dot.style.top = `${e.clientY}px`;
+            });
+
+            document.querySelectorAll('a, button, .faq-header').forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    cursor.style.width = '40px';
+                    cursor.style.height = '40px';
+                    cursor.style.backgroundColor = 'rgba(0, 225, 255, 0.1)';
+                });
+                element.addEventListener('mouseleave', () => {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.backgroundColor = 'transparent';
+                });
+            });
+
+            // --- Real-time Scroll Progress & Header Management ---
+            const header = document.getElementById('header');
+            const scrollProgress = document.getElementById('scrollProgress');
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const currentProgress = (window.pageYOffset / totalScroll) * 100;
+                scrollProgress.style.width = `${currentProgress}%`;
+
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+
+                if (window.scrollY > 400) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+
+                spyNavigation();
+            });
+
+            // --- Navigation Tracker Highlight Loop ---
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            function spyNavigation() {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (window.pageYOffset >= sectionTop - 150) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href').slice(1) === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            // --- Mobile Navigation Array Activation ---
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                });
+            });
+
+            // --- Custom Element Scroll Reveal System ---
+            const reveals = document.querySelectorAll('.reveal');
+            
+            function runReveal() {
+                reveals.forEach(element => {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 100;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        element.classList.add('active');
+                        // Trigger numerical counters if visible card matches tracking properties
+                        if (element.classList.contains('stat-card')) {
+                            animateCounters(element.querySelector('.stat-number'));
+                        }
+                    }
+                });
+            }
+            window.addEventListener('scroll', runReveal);
+            runReveal(); // Initial loop test Execution
+
+            // --- Quantitative Counter Calculations ---
+            function animateCounters(counterElement) {
+                if (!counterElement || counterElement.classList.contains('counted')) return;
+                
+                const target = +counterElement.getAttribute('data-target');
+                const speed = 100; 
+                const updateCount = () => {
+                    const current = +counterElement.innerText.replace('+', '').replace('%', '');
+                    const increment = Math.ceil(target / speed);
+
+                    if (current < target) {
+                        const nextValue = current + increment;
+                        counterElement.innerText = nextValue > target ? target : nextValue;
+                        if(target === 50 || target === 20 || target === 100) counterElement.innerText += '+';
+                        if(target === 95) counterElement.innerText += '%';
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counterElement.innerText = target + (target === 95 ? '%' : '+');
+                    }
+                };
+                counterElement.classList.add('counted');
+                updateCount();
+            }
+
+            // --- Testimonial Carousel Setup ---
+            const track = document.getElementById('carouselTrack');
+            const dotsContainer = document.getElementById('carouselDots');
+            const cards = document.querySelectorAll('.testimonial-card');
+            let currentIndex = 0;
+            let cardsPerView = window.innerWidth > 1024 ? 2 : 1;
+
+            function buildCarousel() {
+                dotsContainer.innerHTML = '';
+                cardsPerView = window.innerWidth > 1024 ? 2 : 1;
+                const totalDots = Math.ceil(cards.length / cardsPerView);
+                
+                for (let i = 0; i < totalDots; i++) {
+                    const dot = document.createElement('div');
+                    dot.classList.add('dot');
+                    if (i === 0) dot.classList.add('active');
+                    dot.addEventListener('click', () => jumpToSlide(i));
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function jumpToSlide(index) {
+                currentIndex = index;
+                const cardWidth = cards[0].offsetWidth + 30; // Including layout margin gap 
+                track.style.transform = `translateX(-${currentIndex * cardWidth * cardsPerView}px)`;
+                
+                document.querySelectorAll('.dot').forEach((d, idx) => {
+                    d.classList.toggle('active', idx === currentIndex);
+                });
+            }
+
+            window.addEventListener('resize', () => {
+                buildCarousel();
+                jumpToSlide(0);
+            });
+            buildCarousel();
+
+            // Auto Scrolling System For Carousel
+            setInterval(() => {
+                const totalDots = Math.ceil(cards.length / cardsPerView);
+                let nextIndex = currentIndex + 1;
+                if (nextIndex >= totalDots) nextIndex = 0;
+                jumpToSlide(nextIndex);
+            }, 6000);
+
+            // --- FAQ Accordion Logic ---
+            document.querySelectorAll('.faq-header').forEach(item => {
+                item.addEventListener('click', () => {
+                    const parent = item.parentElement;
+                    parent.classList.toggle('open');
+                    
+                    // Collapse alternative elements dynamically
+                    document.querySelectorAll('.faq-item').forEach(child => {
+                        if (child !== parent) child.classList.remove('open');
+                    });
+                });
+            });
+
+            // --- Interactive Button Click Ripple Generators ---
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    let x = e.clientX - e.target.getBoundingClientRect().left;
+                    let y = e.clientY - e.target.getBoundingClientRect().top;
+                    let ripple = document.createElement('span');
+                    ripple.classList.add('ripple');
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+
+            // --- Form Field Verification Architecture ---
+            const form = document.getElementById('orbitForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Simple Input Evaluators
+                const name = document.getElementById('formName');
+                const email = document.getElementById('formEmail');
+                const phone = document.getElementById('formPhone');
+                const message = document.getElementById('formMessage');
+
+                if (name.value.trim() === '') {
+                    document.getElementById('nameError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('nameError').style.display = 'none';
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email.value.trim())) {
+                    document.getElementById('emailError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('emailError').style.display = 'none';
+                }
+
+                if (phone.value.trim().length < 7) {
+                    document.getElementById('phoneError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('phoneError').style.display = 'none';
+                }
+
+                if (message.value.trim() === '') {
+                    document.getElementById('messageError').style.display = 'block';
+                    isValid = false;
+                } else {
+                    document.getElementById('messageError').style.display = 'none';
+                }
+
+                if (isValid) {
+                    alert('Transmission Successful. Your optimization parameters are registered inside Social Orbit pipeline maps.');
+                    form.reset();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
